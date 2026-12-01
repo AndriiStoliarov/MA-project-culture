@@ -1,21 +1,14 @@
 <div class="wrapper" *ngIf="loading; else loader">
-  <mat-form-field
-    appearance="legacy"
-    class="left-margin"
-  >
+  <mat-form-field appearance="legacy" class="left-margin">
     <mat-label for="serchCaption">пошук за назвою</mat-label>
-    <input
-      matInput
-      id="serchCaption"
-      [(ngModel)]="searchStr"
-    >
+    <input matInput id="serchCaption" [(ngModel)]="searchStr" />
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
 
   <div class="flex-container">
     <app-post
-      *ngFor="let post of paginationPosts | searchTitle:searchStr"
-      [post]="post"
+      *ngFor="let post of paginationPosts | searchTitle: searchStr"
+      [post]="post!"
     ></app-post>
   </div>
 
@@ -25,12 +18,11 @@
     [pageSize]="pageSize"
     [pageSizeOptions]="pageSizeOptions"
     [showFirstLastButtons]="showFirstLastButtons"
-    [pageIndex]="pageIndex">
+    [pageIndex]="pageIndex"
+  >
   </mat-paginator>
 </div>
 
 <ng-template #loader>
   <mat-spinner class="center-margin"></mat-spinner>
 </ng-template>
-
-

@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 
-import { Proposal } from '../../types';
+import { NeedService } from '../../services';
+import { Proposal, ProposalStatus } from '../../types';
 
 @Component({
   selector: 'app-proposal',
@@ -8,7 +9,34 @@ import { Proposal } from '../../types';
   styleUrls: ['./proposal.component.css'],
 })
 export class ProposalComponent {
+  @Input() userProposal!: Proposal;
+  isUpdating = false;
 
-  @Input() userProposal: Proposal;
+  constructor(private needService: NeedService) {}
 
+  get currentStatus(): ProposalStatus {
+    return this.userProposal?.status || 'pending';
+  }
+
+  setStatus(status: ProposalStatus): void {
+    if (!this.userProposal || this.isUpdating) {
+      return;
+    }
+
+    if (!this.userProposal.id) {
+      this.userProposal.status = status;
+      return;
+    }
+
+    this.isUpdating = true;
+    this.needService.updateStatus(this.userProposal.id, status).subscribe({
+      next: (updated) => {
+        this.userProposal.status = updated?.status || status;
+        this.isUpdating = false;
+      },
+      error: () => {
+        this.isUpdating = false;
+      },
+    });
+  }
 }

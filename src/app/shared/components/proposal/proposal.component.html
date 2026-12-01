@@ -1,28 +1,38 @@
 <div *ngIf="userProposal">
   <mat-card class="flex-container bottom-margin">
-    <p>
-      {{ userProposal.description }} {{ userProposal.price_cents }} <span>грн.</span>
-    </p>
+    <div>
+      <p>
+        {{ userProposal.description }} {{ userProposal.price_cents }}
+        <span>грн.</span>
+      </p>
+      <p *ngIf="currentStatus === 'accepted'">
+        <strong>Статус: Підтверджено</strong>
+      </p>
+      <p *ngIf="currentStatus === 'declined'">
+        <strong>Статус: Відхилено</strong>
+      </p>
+    </div>
 
     <div class="flex-button">
-      <a
-        mat-button
-        href="tel:+3{{ userProposal.phone_number }}"
-        color="primary"
-      >Подзвонити
+      <a mat-button href="tel:+3{{ userProposal.phone_number }}" color="primary"
+        >Подзвонити
       </a>
       <button
         class="bottom-margin"
         mat-flat-button
         color="primary"
+        [disabled]="isUpdating || currentStatus === 'accepted'"
+        (click)="setStatus('accepted')"
       >
-      Підтвердити
+        Підтвердити
       </button>
       <button
         mat-button
         color="warn"
+        [disabled]="isUpdating || currentStatus === 'declined'"
+        (click)="setStatus('declined')"
       >
-      Відхилити
+        Відхилити
       </button>
     </div>
   </mat-card>

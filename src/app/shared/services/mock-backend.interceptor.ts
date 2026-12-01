@@ -260,8 +260,9 @@ export class MockBackendInterceptor implements HttpInterceptor {
     const eventIdMatch = cleanPath.match(/^\/api\/events\/(\d+)$/);
     if (req.method === 'GET' && eventIdMatch) {
       const id = Number(eventIdMatch[1]);
+      const posts = this.getPosts();
       const post =
-        this.getPosts().find((item) => item.id === id) || this.getPosts()[0];
+        posts.find((item) => item.id === id) || posts[0] || ({} as Post);
       return this.respond(post);
     }
 
@@ -398,7 +399,20 @@ export class MockBackendInterceptor implements HttpInterceptor {
     if (req.method === 'POST' && cleanPath === '/api/proposals') {
       const posts = this.getPosts();
       const requirementId = Number(body?.requirement_id ?? body?.request_id);
+
+      const maxProposalId = posts.reduce((max, p) => {
+        const postMax = (p.requests || []).reduce((rMax, r) => {
+          const propMax = (r.proposals || []).reduce(
+            (pMax, pr) => Math.max(pMax, Number(pr.id) || 0),
+            0,
+          );
+          return Math.max(rMax, propMax);
+        }, 0);
+        return Math.max(max, postMax);
+      }, 0);
+
       const newProposal: Proposal = {
+        id: maxProposalId + 1,
         request_id:
           body?.request_id !== undefined && body?.request_id !== null
             ? String(body.request_id)
@@ -410,6 +424,7 @@ export class MockBackendInterceptor implements HttpInterceptor {
           'Відгук на потребу',
         price_cents: Number(body?.price_cents ?? 0),
         phone_number: String(body?.phone_number || ''),
+        status: 'pending',
       };
 
       let updated = false;
@@ -441,6 +456,45 @@ export class MockBackendInterceptor implements HttpInterceptor {
 
       localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(posts));
       return this.respond({ ok: true, proposal: newProposal }, 201);
+    }
+
+    const proposalIdMatch = cleanPath.match(/^\/api\/proposals\/(\d+)$/);
+    if ((req.method === 'PUT' || req.method === 'PATCH') && proposalIdMatch) {
+      const proposalId = Number(proposalIdMatch[1]);
+      const nextStatus = body?.status;
+      if (
+        nextStatus !== 'pending' &&
+        nextStatus !== 'accepted' &&
+        nextStatus !== 'declined'
+      ) {
+        return this.respondError(400, 'Invalid proposal status.');
+      }
+
+      const posts = this.getPosts();
+      let updatedProposal: Proposal | null = null;
+
+      for (const post of posts) {
+        for (const reqItem of post.requests || []) {
+          const found = (reqItem.proposals || []).find(
+            (pr) => Number(pr.id) === proposalId,
+          );
+          if (found) {
+            found.status = nextStatus;
+            updatedProposal = found;
+            break;
+          }
+        }
+        if (updatedProposal) {
+          break;
+        }
+      }
+
+      if (!updatedProposal) {
+        return this.respondError(404, 'Proposal not found.');
+      }
+
+      localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(posts));
+      return this.respond(updatedProposal);
     }
 
     return next.handle(req);

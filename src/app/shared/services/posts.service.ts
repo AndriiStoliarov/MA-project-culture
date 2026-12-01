@@ -7,23 +7,24 @@ import { Post, Records } from '../types';
 
 @Injectable({ providedIn: 'root' })
 export class PostsService {
-  post$: BehaviorSubject<Post> = new BehaviorSubject<Post>(null);
+  post$: BehaviorSubject<Post | null> = new BehaviorSubject<Post | null>(null);
 
   ROOT_URL = 'http://52.57.253.240:3000/api/events';
 
   constructor(private http: HttpClient) {}
 
   getPosts(): Observable<Records> {
-    return this.http.get<Records>(this.ROOT_URL).pipe(
-      map((response) => response),
-    );
+    return this.http
+      .get<Records>(this.ROOT_URL)
+      .pipe(map((response) => response));
   }
 
   getById(id: number): Observable<Post> {
-    return this.http.get<Post>(`http://52.57.253.240:3000/api/events/${id}.json`).pipe(
-      map((post: Post) => post),
-      tap((post: Post) => this.post$.next(post)),
-    );
+    return this.http
+      .get<Post>(`http://52.57.253.240:3000/api/events/${id}.json`)
+      .pipe(
+        map((post: Post) => post),
+        tap((post: Post) => this.post$.next(post)),
+      );
   }
-
 }

@@ -8,7 +8,5 @@ import { Post } from '../../types';
   styleUrls: ['./post.component.css'],
 })
 export class PostComponent {
-
-  @Input() post: Post;
-
+  @Input() post!: Post;
 }
