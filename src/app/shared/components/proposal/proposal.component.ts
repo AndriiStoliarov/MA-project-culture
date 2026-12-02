@@ -18,6 +18,18 @@ export class ProposalComponent {
     return this.userProposal?.status || 'pending';
   }
 
+  get statusText(): string | null {
+    if (this.currentStatus === 'accepted') {
+      return 'підтверджено';
+    }
+
+    if (this.currentStatus === 'declined') {
+      return 'відхилено';
+    }
+
+    return null;
+  }
+
   setStatus(status: ProposalStatus): void {
     if (!this.userProposal || !this.userProposal.id || this.isUpdating) {
       return;

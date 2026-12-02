@@ -12,7 +12,7 @@ import { Post } from '../shared/types';
   styleUrls: ['./post-page.component.css'],
 })
 export class PostPageComponent implements OnInit {
-  post$: Observable<Post>;
+  post$!: Observable<Post | null>;
 
   constructor(
     private route: ActivatedRoute,

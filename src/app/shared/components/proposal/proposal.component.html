@@ -5,12 +5,7 @@
         {{ userProposal.description }} {{ userProposal.price_cents }}
         <span>грн.</span>
       </p>
-      <p *ngIf="currentStatus === 'accepted'">
-        <strong>Статус: Підтверджено</strong>
-      </p>
-      <p *ngIf="currentStatus === 'declined'">
-        <strong>Статус: Відхилено</strong>
-      </p>
+      <p *ngIf="statusText"><strong>Статус:</strong> {{ statusText }}</p>
     </div>
 
     <div class="flex-button">

@@ -3,31 +3,29 @@
     <mat-card class="bottom-margin">
       <mat-card-header class="flex-card-header">
         <mat-card-title>{{ post.title }}</mat-card-title>
-          <mat-card-actions>
-            <button
-              mat-stroked-button
-              routerLink='/home'
-              (click)='isNavigate()'
-              color="primary"
-            >
+        <mat-card-actions>
+          <button
+            mat-stroked-button
+            routerLink="/home"
+            (click)="isNavigate()"
+            color="primary"
+          >
             Назад
-            </button>
-          </mat-card-actions>
+          </button>
+        </mat-card-actions>
       </mat-card-header>
 
       <div class="flex-container">
         <mat-card class="width-card bottom-margin">
           <div *ngIf="post.image_url; else placeholder">
-            <img
-              mat-card-image
-              [src]="post.image_url"
-              alt="Photo of a event"
-            >
+            <img mat-card-image [src]="post.image_url" alt="Photo of a event" />
           </div>
         </mat-card>
 
         <mat-card class="left-margin width-card bottom-margin">
-          <mat-card-subtitle>{{ post.starts_at | date: 'MMMM dd, yyyy, hh:mm.' }}</mat-card-subtitle>
+          <mat-card-subtitle>{{
+            post.starts_at | date: "MMMM dd, yyyy, hh:mm."
+          }}</mat-card-subtitle>
           <mat-card-subtitle>{{ post.location }}</mat-card-subtitle>
           <mat-card-content>
             <p>{{ post.body }}</p>
@@ -35,12 +33,22 @@
         </mat-card>
       </div>
     </mat-card>
-    <app-need
-      *ngFor="let requirement of post.requests"
-      [requirement]="requirement"
-      [postUserId]="post.user_id"
-    >
-    </app-need>
+    <ng-container *ngIf="post.status !== 'closed'; else closedEventNotice">
+      <app-need
+        *ngFor="let requirement of post.requests"
+        [requirement]="requirement"
+        [postUserId]="post.user_id"
+      >
+      </app-need>
+    </ng-container>
+
+    <ng-template #closedEventNotice>
+      <mat-card class="bottom-margin">
+        <mat-card-content>
+          Подію закрито — нові відгуки більше не приймаються.
+        </mat-card-content>
+      </mat-card>
+    </ng-template>
   </div>
 </div>
 
@@ -53,5 +61,5 @@
     mat-card-image
     src="assets/images/post-placeholder.jpg"
     alt="Photo of a event"
-  >
+  />
 </ng-template>

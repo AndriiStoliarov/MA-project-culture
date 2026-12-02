@@ -20,4 +20,8 @@ export class PostComponent {
     const nextStatus = this.isClosed ? 'open' : 'closed';
     this.statusChange.emit(nextStatus);
   }
+
+  get statusLabel(): string {
+    return this.isClosed ? 'закрито' : 'активно';
+  }
 }
