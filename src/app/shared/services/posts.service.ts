@@ -27,4 +27,16 @@ export class PostsService {
         tap((post: Post) => this.post$.next(post)),
       );
   }
+
+  updateStatus(eventId: number, status: string): Observable<Post> {
+    return this.http
+      .put<Post>(`${this.ROOT_URL}/${eventId}`, JSON.stringify({ status }))
+      .pipe(
+        tap((updated: Post) => {
+          if (this.post$.value?.id === eventId) {
+            this.post$.next({ ...this.post$.value, status: updated.status });
+          }
+        }),
+      );
+  }
 }

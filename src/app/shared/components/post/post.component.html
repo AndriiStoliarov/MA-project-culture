@@ -4,28 +4,36 @@
     <mat-card-title class="title-height">{{ post.title }}</mat-card-title>
   </mat-card-header>
 
+  <mat-card-subtitle *ngIf="canToggleStatus">
+    Статус: {{ isClosed ? "Закрито" : "Активно" }}
+  </mat-card-subtitle>
+
   <div *ngIf="post.image_url; else placeholder">
-      <img
-        mat-card-image
-        class="image-height"
-        [src]="post.image_url"
-        alt="Photo of a event"
-      >
+    <img
+      mat-card-image
+      class="image-height"
+      [src]="post.image_url"
+      alt="Photo of a event"
+    />
   </div>
 
   <mat-card-actions class="flex-button">
-    <button
-      mat-button
-      color="primary"
-    >
+    <button mat-button color="primary">
       {{ post.category.name }}
     </button>
 
+    <button mat-flat-button [routerLink]="['/posts', post.id]" color="primary">
+      Детальніше
+    </button>
+
     <button
-      mat-flat-button
-      [routerLink]="['/posts', post.id]"
-      color="primary"
-    >Детальніше</button>
+      *ngIf="canToggleStatus"
+      mat-button
+      [color]="isClosed ? 'primary' : 'warn'"
+      (click)="onToggleStatus()"
+    >
+      {{ isClosed ? "Відкрити" : "Закрити" }}
+    </button>
   </mat-card-actions>
 </mat-card>
 
@@ -36,7 +44,7 @@
       class="image-height"
       src="../../../../assets/images/post-placeholder.jpg"
       alt="Photo of a event"
-    >
+    />
   </div>
 </ng-template>
 

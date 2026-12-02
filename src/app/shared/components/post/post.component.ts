@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 import { Post } from '../../types';
 
@@ -9,4 +9,15 @@ import { Post } from '../../types';
 })
 export class PostComponent {
   @Input() post!: Post;
+  @Input() canToggleStatus = false;
+  @Output() statusChange = new EventEmitter<string>();
+
+  get isClosed(): boolean {
+    return this.post?.status === 'closed';
+  }
+
+  onToggleStatus(): void {
+    const nextStatus = this.isClosed ? 'open' : 'closed';
+    this.statusChange.emit(nextStatus);
+  }
 }

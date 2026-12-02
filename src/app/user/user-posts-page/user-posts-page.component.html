@@ -4,6 +4,8 @@
       *ngFor="let post of userPosts"
       [post]="post"
       [categories]="categories"
+      [canToggleStatus]="true"
+      (statusChange)="changePostStatus(post, $event)"
     ></app-post>
   </div>
 </div>

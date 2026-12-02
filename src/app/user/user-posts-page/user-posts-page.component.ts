@@ -55,6 +55,16 @@ export class UserPostsPageComponent implements OnInit, OnDestroy {
       });
   }
 
+  changePostStatus(post: Post, nextStatus: string): void {
+    this.subscription.add(
+      this.postsService
+        .updateStatus(post.id, nextStatus)
+        .subscribe((updated) => {
+          post.status = updated.status;
+        }),
+    );
+  }
+
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }

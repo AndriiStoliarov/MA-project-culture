@@ -266,6 +266,28 @@ export class MockBackendInterceptor implements HttpInterceptor {
       return this.respond(post);
     }
 
+    const updateEventMatch = cleanPath.match(/^\/api\/events\/(\d+)$/);
+    if ((req.method === 'PUT' || req.method === 'PATCH') && updateEventMatch) {
+      const eventId = Number(updateEventMatch[1]);
+      const nextStatus = body?.status;
+
+      if (!nextStatus || typeof nextStatus !== 'string') {
+        return this.respondError(400, 'Invalid event status.');
+      }
+
+      const posts = this.getPosts();
+      const targetPost = posts.find((item) => Number(item.id) === eventId);
+
+      if (!targetPost) {
+        return this.respondError(404, 'Event not found.');
+      }
+
+      targetPost.status = nextStatus;
+      localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(posts));
+
+      return this.respond(targetPost);
+    }
+
     // 2. Категорії
     if (req.method === 'GET' && cleanPath === '/api/categories') {
       return this.respond(this.getCategories());
