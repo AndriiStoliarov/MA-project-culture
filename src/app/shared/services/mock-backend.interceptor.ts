@@ -536,7 +536,43 @@ export class MockBackendInterceptor implements HttpInterceptor {
 
   private getPosts(): Post[] {
     this.ensureSeedData();
-    return JSON.parse(localStorage.getItem(STORAGE_KEYS.POSTS) || '[]');
+    const posts: Post[] = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.POSTS) || '[]',
+    );
+
+    let maxId = 0;
+    for (const post of posts) {
+      for (const reqItem of post.requests || []) {
+        for (const prop of reqItem.proposals || []) {
+          if (typeof prop.id === 'number' && prop.id > maxId) {
+            maxId = prop.id;
+          }
+        }
+      }
+    }
+
+    let changed = false;
+    for (const post of posts) {
+      for (const reqItem of post.requests || []) {
+        for (const prop of reqItem.proposals || []) {
+          if (!prop.id) {
+            maxId += 1;
+            prop.id = maxId;
+            changed = true;
+          }
+          if (!prop.status) {
+            prop.status = 'pending';
+            changed = true;
+          }
+        }
+      }
+    }
+
+    if (changed) {
+      localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(posts));
+    }
+
+    return posts;
   }
 
   private getCategories(): Category[] {

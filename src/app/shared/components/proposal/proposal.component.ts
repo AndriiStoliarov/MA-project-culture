@@ -19,12 +19,7 @@ export class ProposalComponent {
   }
 
   setStatus(status: ProposalStatus): void {
-    if (!this.userProposal || this.isUpdating) {
-      return;
-    }
-
-    if (!this.userProposal.id) {
-      this.userProposal.status = status;
+    if (!this.userProposal || !this.userProposal.id || this.isUpdating) {
       return;
     }
 
