@@ -18,6 +18,14 @@
   height: 67px;
 }
 
+.status-primary {
+  color: var(--mat-sys-primary, #3f51b5);
+}
+
+.status-warn {
+  color: var(--mat-sys-error, #f44336);
+}
+
 .status-toggle-btn {
   width: 96px;
   min-width: 96px;

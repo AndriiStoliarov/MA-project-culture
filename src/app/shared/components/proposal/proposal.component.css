@@ -1,4 +1,4 @@
- .flex-container {
+.flex-container {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -13,4 +13,12 @@
 .flex-button {
   display: flex;
   flex-direction: column;
+}
+
+.status-primary {
+  color: var(--mat-sys-primary, #3f51b5);
+}
+
+.status-warn {
+  color: var(--mat-sys-error, #f44336);
 }

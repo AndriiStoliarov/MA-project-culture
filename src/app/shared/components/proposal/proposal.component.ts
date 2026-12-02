@@ -30,6 +30,18 @@ export class ProposalComponent {
     return null;
   }
 
+  get statusClass(): string {
+    if (this.currentStatus === 'accepted') {
+      return 'status-primary';
+    }
+
+    if (this.currentStatus === 'declined') {
+      return 'status-warn';
+    }
+
+    return '';
+  }
+
   setStatus(status: ProposalStatus): void {
     if (!this.userProposal || !this.userProposal.id || this.isUpdating) {
       return;

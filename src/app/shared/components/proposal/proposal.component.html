@@ -5,7 +5,10 @@
         {{ userProposal.description }} {{ userProposal.price_cents }}
         <span>грн.</span>
       </p>
-      <p *ngIf="statusText"><strong>Статус:</strong> {{ statusText }}</p>
+      <p *ngIf="statusText">
+        <strong>Статус: </strong
+        ><span [ngClass]="statusClass">{{ statusText }}</span>
+      </p>
     </div>
 
     <div class="flex-button">

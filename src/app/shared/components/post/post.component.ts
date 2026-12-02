@@ -24,4 +24,8 @@ export class PostComponent {
   get statusLabel(): string {
     return this.isClosed ? 'закрито' : 'активно';
   }
+
+  get statusClass(): 'status-primary' | 'status-warn' {
+    return this.isClosed ? 'status-primary' : 'status-warn';
+  }
 }

@@ -5,7 +5,8 @@
   </mat-card-header>
 
   <mat-card-subtitle *ngIf="canToggleStatus">
-    <strong>Статус: </strong>{{ statusLabel }}
+    <strong>Статус: </strong>
+    <span [ngClass]="statusClass">{{ statusLabel }}</span>
   </mat-card-subtitle>
 
   <div *ngIf="post.image_url; else placeholder">
