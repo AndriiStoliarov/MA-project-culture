@@ -15,10 +15,10 @@
   flex-direction: column;
 }
 
-.status-primary {
-  color: var(--mat-sys-primary, #3f51b5);
+.status-accepted {
+  color: #2e7d32;
 }
 
-.status-warn {
-  color: var(--mat-sys-error, #f44336);
+.status-declined {
+  color: #8d0000;
 }

@@ -32,11 +32,11 @@ export class ProposalComponent {
 
   get statusClass(): string {
     if (this.currentStatus === 'accepted') {
-      return 'status-primary';
+      return 'status-accepted';
     }
 
     if (this.currentStatus === 'declined') {
-      return 'status-warn';
+      return 'status-declined';
     }
 
     return '';

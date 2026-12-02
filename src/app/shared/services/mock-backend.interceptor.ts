@@ -49,6 +49,10 @@ const DEFAULT_USERS: StoredUser[] = [
   },
 ];
 
+const getCategoryById = (id: number): Category =>
+  DEFAULT_CATEGORIES.find((c) => c.id === id) ||
+  DEFAULT_CATEGORIES[DEFAULT_CATEGORIES.length - 1];
+
 const DEFAULT_POSTS: Post[] = [
   {
     id: 1,
@@ -57,7 +61,7 @@ const DEFAULT_POSTS: Post[] = [
     starts_at: Date.now() + 86400000 * 3,
     location: 'Центральна галерея, зал 2',
     category_id: 1,
-    category: { id: 1, name: 'Виставки та арт' },
+    category: getCategoryById(1),
     image_url:
       'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -84,7 +88,7 @@ const DEFAULT_POSTS: Post[] = [
     starts_at: Date.now() + 86400000 * 7,
     location: 'Арт-дворик, вул. Шевченка, 14',
     category_id: 2,
-    category: { id: 2, name: 'Музика та концерти' },
+    category: getCategoryById(2),
     image_url:
       'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -104,7 +108,7 @@ const DEFAULT_POSTS: Post[] = [
     starts_at: Date.now() + 86400000 * 10,
     location: 'Культурний простір «Сцена»',
     category_id: 3,
-    category: { id: 3, name: 'Театр та перформанс' },
+    category: getCategoryById(3),
     image_url:
       'https://images.unsplash.com/photo-1507924538820-ede94a04019d?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -117,8 +121,8 @@ const DEFAULT_POSTS: Post[] = [
     body: 'Ярмарок кераміки, текстилю та авторських листівок на підтримку міських культурних ініціатив.',
     starts_at: Date.now() + 86400000 * 5,
     location: 'Міський сквер біля фонтану',
-    category_id: 4,
-    category: { id: 4, name: 'Волонтерство та події' },
+    category_id: 5,
+    category: getCategoryById(5),
     image_url:
       'https://images.unsplash.com/photo-1459908676235-d5f02a50184b?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -138,7 +142,7 @@ const DEFAULT_POSTS: Post[] = [
     starts_at: Date.now() + 86400000 * 12,
     location: 'Фотопростір «Кадр»',
     category_id: 1,
-    category: { id: 1, name: 'Виставки та арт' },
+    category: getCategoryById(1),
     image_url:
       'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -158,7 +162,7 @@ const DEFAULT_POSTS: Post[] = [
     starts_at: Date.now() + 86400000 * 14,
     location: 'Мала філармонійна зала',
     category_id: 2,
-    category: { id: 2, name: 'Музика та концерти' },
+    category: getCategoryById(2),
     image_url:
       'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -172,7 +176,7 @@ const DEFAULT_POSTS: Post[] = [
     starts_at: Date.now() + 86400000 * 16,
     location: 'Арт-кластер «Цех»',
     category_id: 3,
-    category: { id: 3, name: 'Театр та перформанс' },
+    category: getCategoryById(3),
     image_url:
       'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -191,8 +195,8 @@ const DEFAULT_POSTS: Post[] = [
     body: 'Спільне впорядкування вуличних книжкових полиць, фарбування лавок та сортування подарованих видань.',
     starts_at: Date.now() + 86400000 * 18,
     location: 'Парк культури, головна алея',
-    category_id: 4,
-    category: { id: 4, name: 'Волонтерство та події' },
+    category_id: 6,
+    category: getCategoryById(6),
     image_url:
       'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
@@ -211,8 +215,8 @@ const DEFAULT_POSTS: Post[] = [
     body: 'Практичний воркшоп для початківців: від ескізу на лінолеумі до першого відбитка на папері.',
     starts_at: Date.now() + 86400000 * 21,
     location: 'Майстерня «Відбиток»',
-    category_id: 1,
-    category: { id: 1, name: 'Виставки та арт' },
+    category_id: 4,
+    category: getCategoryById(4),
     image_url:
       'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80',
     user_id: 1,

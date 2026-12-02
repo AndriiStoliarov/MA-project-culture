@@ -25,7 +25,7 @@ export class PostComponent {
     return this.isClosed ? 'закрито' : 'активно';
   }
 
-  get statusClass(): 'status-primary' | 'status-warn' {
-    return this.isClosed ? 'status-primary' : 'status-warn';
+  get statusClass(): 'status-closed' | 'status-active' {
+    return this.isClosed ? 'status-closed' : 'status-active';
   }
 }

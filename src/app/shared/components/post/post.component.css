@@ -18,12 +18,12 @@
   height: 67px;
 }
 
-.status-primary {
-  color: var(--mat-sys-primary, #3f51b5);
+.status-closed {
+  color: #2e7d32;
 }
 
-.status-warn {
-  color: var(--mat-sys-error, #f44336);
+.status-active {
+  color: #8b0000;
 }
 
 .status-toggle-btn {
