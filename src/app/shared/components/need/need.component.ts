@@ -14,10 +14,9 @@ import { RegistrationPageComponent } from '../registration-page/registration-pag
   styleUrls: ['./need.component.css'],
 })
 export class NeedComponent implements OnInit {
-
-  @Input() requirement: Requirement;
-  @Input() postUserId: number;
-  private postId: number = null;
+  @Input() requirement!: Requirement;
+  @Input() postUserId!: number;
+  private postId: number = 0;
   isAuthenticated = false;
   isUser = false;
 
@@ -25,7 +24,7 @@ export class NeedComponent implements OnInit {
     private authService: AuthService,
     private dialog: MatDialog,
     private route: ActivatedRoute,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.postId = +this.route.snapshot.params.id;
