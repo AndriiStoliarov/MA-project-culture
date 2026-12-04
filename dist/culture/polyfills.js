@@ -7,7 +7,7 @@
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /home/andrii/Desktop/GitHub/MA-project-culture/src/polyfills.ts */"hN/g");
+module.exports = __webpack_require__(/*! C:\Users\andre\Desktop\GitHub\MA-project-culture\src\polyfills.ts */"hN/g");
 
 
 /***/ }),
