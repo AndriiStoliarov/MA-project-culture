@@ -11,6 +11,7 @@ export class PostComponent {
   @Input() post!: Post;
   @Input() canToggleStatus = false;
   @Output() statusChange = new EventEmitter<string>();
+  imageError = false;
 
   get isClosed(): boolean {
     return this.post?.status === 'closed';

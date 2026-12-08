@@ -9,11 +9,12 @@
     <span [ngClass]="statusClass">{{ statusLabel }}</span>
   </mat-card-subtitle>
 
-  <div *ngIf="post.image_url; else placeholder">
+  <div *ngIf="post.image_url && !imageError; else placeholder">
     <img
       mat-card-image
       class="image-height"
       [src]="post.image_url"
+      (error)="imageError = true"
       alt="Photo of a event"
     />
   </div>
@@ -44,7 +45,7 @@
     <img
       mat-card-image
       class="image-height"
-      src="../../../../assets/images/post-placeholder.jpg"
+      src="assets/images/post-placeholder.jpg"
       alt="Photo of a event"
     />
   </div>

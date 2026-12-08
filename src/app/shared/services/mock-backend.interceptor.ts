@@ -144,7 +144,7 @@ const DEFAULT_POSTS: Post[] = [
     category_id: 1,
     category: getCategoryById(1),
     image_url:
-      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1771250585379-403503819662?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
     status: 'active',
     requests: [
@@ -218,7 +218,7 @@ const DEFAULT_POSTS: Post[] = [
     category_id: 4,
     category: getCategoryById(4),
     image_url:
-      'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1790949242560-44106f36b0f1?auto=format&fit=crop&w=900&q=80',
     user_id: 1,
     status: 'active',
     requests: [
