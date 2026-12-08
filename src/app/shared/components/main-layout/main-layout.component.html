@@ -1,6 +1,5 @@
 <header>
   <mat-toolbar color="primary">
-
     <button mat-button [matMenuTriggerFor]="menu">
       <mat-icon>menu</mat-icon>
     </button>
@@ -10,7 +9,7 @@
       <a mat-menu-item routerLink="/about">О нас</a>
     </mat-menu>
 
-    <a href="/" class="header-title">Чівент</a>
+    <a routerLink="/" class="header-title">Чівент</a>
 
     <span class="spacer"></span>
 
@@ -18,11 +17,7 @@
 
     <mat-list *ngIf="hiding">
       <mat-list-item>
-        <a
-          mat-icon-button
-          class="navigation-link"
-          routerLink="/user/posts"
-        >
+        <a mat-icon-button class="navigation-link" routerLink="/user/posts">
           <mat-icon>person</mat-icon>
         </a>
       </mat-list-item>
@@ -53,26 +48,16 @@
         </a>
       </mat-list-item>
       <mat-list-item *ngIf="!hiding">
-        <a
-          mat-icon-button
-          aria-label="person-add"
-          (click)="openDialog()"
-        >
+        <a mat-icon-button aria-label="person-add" (click)="openDialog()">
           <mat-icon>person_add</mat-icon>
         </a>
       </mat-list-item>
     </mat-list>
-
   </mat-toolbar>
 </header>
 
 <div class="button-container">
-  <a
-    mat-fab
-    color="primary"
-    (click)="isNavigate()"
-    aria-label="add new event"
-  >
+  <a mat-fab color="primary" (click)="isNavigate()" aria-label="add new event">
     <mat-icon>add</mat-icon>
   </a>
 </div>

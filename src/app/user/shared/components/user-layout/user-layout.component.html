@@ -9,7 +9,7 @@
       <a mat-menu-item routerLink="/about">О нас</a>
     </mat-menu>
 
-    <a href="/" class="header-title">Чівент</a>
+    <a routerLink="/" class="header-title">Чівент</a>
 
     <span class="spacer"></span>
 
@@ -21,7 +21,8 @@
           mat-icon-button
           class="navigation-link"
           routerLink="/user/posts"
-          routerLinkActive #rla="routerLinkActive"
+          routerLinkActive
+          #rla="routerLinkActive"
           [disabled]="rla.isActive"
         >
           <mat-icon>person</mat-icon>
@@ -44,10 +45,7 @@
   </mat-toolbar>
 </header>
 
-<div
-  class="button-container"
-  *ngIf="hiding"
->
+<div class="button-container" *ngIf="hiding">
   <a
     mat-fab
     color="primary"
