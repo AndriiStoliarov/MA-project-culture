@@ -14,9 +14,9 @@ const routes: Routes = [
     component: MainLayoutComponent,
     resolve: { user: UserResolverService },
     children: [
-      {path: '', redirectTo: 'home', pathMatch: 'full'},
-      {path: 'home', component: HomePageComponent},
-      {path: 'posts/:id', component: PostPageComponent},
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
+      { path: 'home', component: HomePageComponent },
+      { path: 'posts/:id', component: PostPageComponent },
       // {path: 'poster', component: PosterPageComponent},
       // {path: 'about', component: AboutPageComponent}
       // {path: '**', redirectTo: 'home'}
@@ -30,7 +30,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { useHash: true })],
   exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
